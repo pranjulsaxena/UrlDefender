@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Defender | AI Phishing Detection</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <link href="static/styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-ambient">
+        <div class="ambient-glow cyan-glow"></div>
+        <div class="ambient-glow purple-glow"></div>
+    </div>
+    
+    <div class="container glass-panel">
+        <header>
+            <div class="logo-icon">🛡️</div>
+            <h1>URL Defender</h1>
+            <p>Enterprise-Grade Phishing & Malware Detection</p>
+        </header>
+
+        <form action="/" method="post" class="scan-form" id="scan-form">
+            <div class="input-wrapper">
+                <input type="url" name="url" id="url" placeholder="Enter target URL for analysis..." required autocomplete="off" />
+                <button type="submit" class="btn-scan" id="btn-scan">
+                    <span class="btn-text">Scan Now</span>
+                    <span class="btn-loader" style="display: none;">Scanning...</span>
+                </button>
+            </div>
+        </form>
+
+        <div id="result-container" class="result-container" style="display: none;">
+            <div class="scanned-target">
+                <span class="label">Target:</span> <a href="{{ url }}" target="_blank" class="target-url">{{ url }}</a>
+            </div>
+            
+            <div class="verdict-box" id="verdict-box">
+                <div class="percentage" id="percentage-display"></div>
+                <div class="status-label" id="status-label"></div>
+            </div>
+
+            {% if reasons %}
+            <div class="insights-banner" id="insights-banner">
+                <div class="insights-header">
+                    <span class="insights-icon" id="insights-icon">⚠️</span>
+                    <h4>Safety Insights</h4>
+                </div>
+                <div class="reasons-list">
+                    {% for reason in reasons %}
+                    <div class="reason-item {{ 'positive' if 'Positive' in reason else 'negative' }}">
+                        {{ reason }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if features %}
+            <div class="features-section">
+                <button class="btn-toggle-features" id="toggle-features-btn" type="button">
+                    Show Detailed Lexical Analysis <span class="toggle-icon">⬇️</span>
+                </button>
+                <div class="features-breakdown" id="features-breakdown" style="display: none;">
+                    <div class="features-grid">
+                        {% for key, value in features.items() %}
+                        <div class="feature-badge">
+                            <span class="feature-key">{{ key|replace('_', ' ')|title }}</span>
+                            <span class="feature-value {{ 'value-yes' if value == 1 and ('has' in key or 'is' in key) else 'value-no' if value == 0 and ('has' in key or 'is' in key) else 'value-neutral' }}">
+                                {{ "Yes" if value == 1 and ("has" in key or "is" in key) else "No" if value == 0 and ("has" in key or "is" in key) else value }}
+                            </span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="action-buttons">
+                <button class="btn-action btn-safe" id="btn-continue" onclick="window.open('{{url}}')" style="display: none;">Proceed Safely</button>
+                <button class="btn-action btn-danger" id="btn-danger" onclick="window.open('{{url}}')" style="display: none;">Proceed Anyway (Unsafe)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form submit loading state
+        document.getElementById('scan-form').addEventListener('submit', function() {
+            const btnText = document.querySelector('.btn-text');
+            const btnLoader = document.querySelector('.btn-loader');
+            const btn = document.getElementById('btn-scan');
+            
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline-block';
+            btn.classList.add('loading');
+        });
+
+        // Toggle feature breakdown
+        const toggleBtn = document.getElementById('toggle-features-btn');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function() {
+                const breakdown = document.getElementById('features-breakdown');
+                const icon = this.querySelector('.toggle-icon');
+                if (breakdown.style.display === 'none') {
+                    breakdown.style.display = 'block';
+                    icon.textContent = '⬆️';
+                } else {
+                    breakdown.style.display = 'none';
+                    icon.textContent = '⬇️';
+                }
+            });
+        }
+
+        let x = '{{xx}}';
+        if (x !== '-1' && x !== '') {
+            x = parseFloat(x);
+            document.getElementById('result-container').style.display = 'block';
+            
+            let isSafe = x >= 0.50;
+            // Calculate percentage based on the dominant class
+            let percentage = isSafe ? (x * 100).toFixed(1) : ((1 - x) * 100).toFixed(1);
+            
+            let verdictBox = document.getElementById('verdict-box');
+            let percentageDisplay = document.getElementById('percentage-display');
+            let statusLabel = document.getElementById('status-label');
+            let insightsBanner = document.getElementById('insights-banner');
+            let insightsIcon = document.getElementById('insights-icon');
+            
+            percentageDisplay.innerHTML = percentage + '%';
+            
+            if (isSafe) {
+                verdictBox.classList.add('safe');
+                statusLabel.innerHTML = "SAFE";
+                document.getElementById("btn-continue").style.display = "inline-block";
+                if(insightsBanner) {
+                    insightsBanner.classList.add('safe-banner');
+                    insightsIcon.textContent = '🛡️';
+                }
+            } else {
+                verdictBox.classList.add('unsafe');
+                statusLabel.innerHTML = "UNSAFE";
+                document.getElementById("btn-danger").style.display = "inline-block";
+                if(insightsBanner) {
+                    insightsBanner.classList.add('unsafe-banner');
+                    insightsIcon.textContent = '⚠️';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+
