@@ -1,7 +1,7 @@
 # Phishing URL Detection 
-![image](image.png)
-![image](image_1.png)
-![image](image_2.png)
+![image](assets/image.png)
+![image](assets/image_1.png)
+![image](assets/image_2.png)
 
 ## Table of Content
   * [Introduction](#introduction)
@@ -62,7 +62,7 @@ Accuracy of various models trained on the complete dataset for phishing detectio
 | XGBClassifier            | 0.9936     | 0.9936     | 0.9936     |
 
 <br>
-![image](image_3.png)
+![image](assets/image_3.png)
 
 
 ## Conclusion
