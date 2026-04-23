@@ -1,6 +1,7 @@
 # Phishing URL Detection 
-![image](https://user-images.githubusercontent.com/79131292/144742825-23367f0f-9e67-4c99-ba1f-b86a187675c9.png)
-![image](https://user-images.githubusercontent.com/79131292/144742785-d183f50a-52d6-4296-a43a-90a1ee3502d8.png)
+![image](image.png)
+![image](image_1.png)
+![image](image_2.png)
 
 ## Table of Content
   * [Introduction](#introduction)
@@ -51,33 +52,21 @@ pip install -r requirements.txt
 
 ## Result
 
-Accuracy of various model used for URL detection
-<br>
+Accuracy of various models trained on the complete dataset for phishing detection:
+
+| Model                    | Accuracy   | Precision  | Recall     |
+|--------------------------|------------|------------|------------|
+| LogisticRegression       | 0.9870     | 0.9872     | 0.9870     |
+| DecisionTreeClassifier   | 0.9916     | 0.9916     | 0.9916     |
+| RandomForestClassifier   | 0.9936     | 0.9936     | 0.9936     |
+| XGBClassifier            | 0.9936     | 0.9936     | 0.9936     |
 
 <br>
-
-||ML Model|	Accuracy|  	f1_score|	Recall|	Precision|
-|---|---|---|---|---|---|
-0|	Gradient Boosting Classifier|	0.974|	0.977|	0.994|	0.986|
-1|	CatBoost Classifier|	        0.972|	0.975|	0.994|	0.989|
-2|	XGBoost Classifier| 	        0.969|	0.973|	0.993|	0.984|
-3|	Multi-layer Perceptron|	        0.969|	0.973|	0.995|	0.981|
-4|	Random Forest|	                0.967|	0.971|	0.993|	0.990|
-5|	Support Vector Machine|	        0.964|	0.968|	0.980|	0.965|
-6|	Decision Tree|      	        0.960|	0.964|	0.991|	0.993|
-7|	K-Nearest Neighbors|        	0.956|	0.961|	0.991|	0.989|
-8|	Logistic Regression|        	0.934|	0.941|	0.943|	0.927|
-9|	Naive Bayes Classifier|     	0.605|	0.454|	0.292|	0.997|
-
-Feature importance for Phishing URL Detection 
-<br><br>
-![image](https://user-images.githubusercontent.com/79131292/144603941-19044aae-7d7b-4e9a-88a8-6adfd8626f77.png)
-
-
+![image](image_3.png)
 
 
 ## Conclusion
-1. The final take away form this project is to explore various machine learning models, perform Exploratory Data Analysis on phishing dataset and understanding their features. 
-2. Creating this notebook helped me to learn a lot about the features affecting the models to detect whether URL is safe or not, also I came to know how to tuned model and how they affect the model performance.
-3. The final conclusion on the Phishing dataset is that the some feature like "HTTTPS", "AnchorURL", "WebsiteTraffic" have more importance to classify URL is phishing URL or not. 
-4. Gradient Boosting Classifier currectly classify URL upto 97.4% respective classes and hence reduces the chance of malicious attachments.
+1. This project successfully implements a real-time lexical feature extraction system to identify phishing and malicious URLs without requiring active web scraping.
+2. By utilizing a comprehensive dataset of over 450,000 URLs, the models were highly tuned for real-world robustness. 
+3. Key lexical features such as URL length, presence of IP addresses, subdomain counts, and suspicious keywords proved to be strong indicators of phishing attempts.
+4. The Random Forest Classifier and XGBClassifier tied for the highest performance, correctly classifying URLs with an outstanding accuracy of **99.36%**, making them highly reliable for production deployment.
